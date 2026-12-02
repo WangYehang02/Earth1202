@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earth1202"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.1",
+    "scipy==1.18.0",
+    "torch==2.10.0",
+    "seisbench==0.12.3",
+    "h5py==3.16.0",
+]
+
+[project.optional-dependencies]
+train = ["scikit-learn==1.9.0", "joblib==1.5.3", "threadpoolctl==3.6.0"]
+
+[project.scripts]
+earth1202 = "earth1202.cli:main"
+earth1202-assets = "earth1202.assets:main"
+earth1202-train-head = "earth1202.training:main"
+
+[tool.setuptools.packages.find]
+include = ["earth1202"]
+
+[tool.setuptools.package-data]
+earth1202 = ["_source/**/*.py"]
